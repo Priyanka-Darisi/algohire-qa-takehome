@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.11.8 on win32)" generated="2026-12-06T17:04:54.369003" rpa="false" schemaversion="5">
+<suite id="s1" name="Public Website Tests" source="C:\Users\priya\OneDrive\Desktop\Algohire_QA_Assessment\algohire-qa-takehome\automation\public_website_tests.robot">
+<test id="s1-t1" name="TC01 - Verify Home Page Loads" line="12">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:04:55.166007" level="INFO">Opening browser 'Edge' to base url 'https://automationintesting.online/'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-06T17:04:55.166007" elapsed="2.502586"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-12-06T17:04:57.668593" elapsed="0.039269"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:04:57.717292" level="INFO">Page title is 'Restful-booker-platform demo'.</msg>
+<arg>Restful-booker-platform demo</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2026-12-06T17:04:57.709844" elapsed="0.007448"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T17:04:59.720573" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-06T17:04:57.718293" elapsed="2.003300"/>
+</kw>
+<status status="PASS" start="2026-12-06T17:04:55.163996" elapsed="4.558595"/>
+</test>
+<test id="s1-t2" name="TC02 - Verify Room Details Are Displayed" line="18">
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>xpath:(//a[contains(normalize-space(),'Rooms')])[1]</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-12-06T17:04:59.726592" elapsed="0.325223"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:05:00.054832" level="INFO">Clicking element 'xpath:(//a[contains(normalize-space(),'Rooms')])[1]'.</msg>
+<arg>xpath:(//a[contains(normalize-space(),'Rooms')])[1]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:05:00.053819" elapsed="0.099267"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T17:05:02.156076" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-06T17:05:00.154455" elapsed="2.001621"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>//h2[text()='Our Rooms']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:05:02.157096" elapsed="0.050657"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:05:02.226761" level="INFO">Current page contains element 'xpath://*[contains(text(),'Single')]'.</msg>
+<arg>xpath://*[contains(text(),'Single')]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-06T17:05:02.209748" elapsed="0.017999"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:05:02.241695" level="INFO">Current page contains element 'xpath://*[contains(text(),'Double')]'.</msg>
+<arg>xpath://*[contains(text(),'Double')]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-06T17:05:02.228750" elapsed="0.012945"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:05:02.258390" level="INFO">Current page contains element 'xpath://*[contains(text(),'Suite')]'.</msg>
+<arg>xpath://*[contains(text(),'Suite')]</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-06T17:05:02.243685" elapsed="0.015737"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T17:05:04.263562" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-06T17:05:02.261326" elapsed="2.002236"/>
+</kw>
+<status status="PASS" start="2026-12-06T17:04:59.724591" elapsed="4.540015"/>
+</test>
+<test id="s1-t3" name="TC03 - Verify Location Navigation" line="30">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-06T17:05:04.268612" level="INFO">Clicking element 'xpath://a[contains(normalize-space(),'Location')]'.</msg>
+<arg>xpath://a[contains(normalize-space(),'Location')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-06T17:05:04.267604" elapsed="0.114244"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T17:05:06.384338" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses execution for the given time.</doc>
+<status status="PASS" start="2026-12-06T17:05:04.382848" elapsed="2.002005"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>//h2[text()='Our Location']</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-06T17:05:06.385872" elapsed="0.039210"/>
+</kw>
+<status status="PASS" start="2026-12-06T17:05:04.266614" elapsed="2.158468"/>
+</test>
+<status status="PASS" start="2026-12-06T17:04:54.372003" elapsed="12.056083"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Public Website Tests" id="s1" pass="3" fail="0" skip="0">Public Website Tests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

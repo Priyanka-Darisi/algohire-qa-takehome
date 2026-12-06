@@ -1,0 +1,66 @@
+$kind: http-request
+url: "{{base_url}}/ui-api/room"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Rooms API returns 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      console.log(\"Complete Rooms Response:\", response);\r
+
+      \r
+
+      const rooms = response.rooms || [];\r
+
+      \r
+
+      pm.test(\"Rooms are available in response\", function () {\r
+
+      \    pm.expect(rooms.length).to.be.above(0);\r
+
+      });\r
+
+      \r
+
+      if (rooms.length > 0) {\r
+
+      \r
+
+      \    // Select a random room\r
+
+      \    const randomIndex = Math.floor(Math.random() * rooms.length);\r
+
+      \    const selectedRoom = rooms[randomIndex];\r
+
+      \r
+
+      \    const roomId = selectedRoom.roomid ||\r
+
+      \                   selectedRoom.roomId ||\r
+
+      \                   selectedRoom.id;\r
+
+      \r
+
+      \    pm.environment.set(\"roomId\", String(roomId));\r
+
+      \r
+
+      \    console.log(\"Total Rooms:\", rooms.length);\r
+
+      \    console.log(\"Selected Room:\", selectedRoom);\r
+
+      \    console.log(\"Selected Room ID:\", roomId);\r
+
+      }\r\n"
+    language: text/javascript
+order: 1000

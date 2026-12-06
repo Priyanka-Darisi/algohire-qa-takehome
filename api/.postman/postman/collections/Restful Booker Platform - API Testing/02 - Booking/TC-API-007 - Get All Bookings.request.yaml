@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{base_url}}{{booking_endpoint}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Unauthenticated access is rejected\", function () {\r
+
+      \    pm.expect(pm.response.code).to.be.oneOf([401, 403]);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 3000 ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(3000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is not empty\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.not.be.empty;\r
+
+      });"
+    language: text/javascript
+order: 2000

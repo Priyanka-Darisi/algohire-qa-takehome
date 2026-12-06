@@ -1,0 +1,20 @@
+name: Restful Booker Platform
+values:
+  - key: base_url
+    value: ''
+  - key: login_endpoint
+    value: ''
+  - key: booking_endpoint
+    value: ''
+  - key: bookingId
+    value: ''
+  - key: generatedEmail
+    value: ''
+  - key: bookingEmail
+    value: ''
+  - key: checkinDate
+    value: ''
+  - key: checkoutDate
+    value: ''
+  - key: roomId
+    value: ''

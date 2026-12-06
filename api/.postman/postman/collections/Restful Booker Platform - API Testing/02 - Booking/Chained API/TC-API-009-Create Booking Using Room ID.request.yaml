@@ -1,0 +1,145 @@
+$kind: http-request
+url: "{{base_url}}{{booking_endpoint}}"
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"roomid\": {{roomId}},\r
+
+    \    \"firstname\": \"TestUser\",\r
+
+    \    \"lastname\": \"QAExample\",\r
+
+    \    \"depositpaid\": false,\r
+
+    \    \"bookingdates\": {\r
+
+    \        \"checkin\": \"{{checkinDate}}\",\r
+
+    \        \"checkout\": \"{{checkoutDate}}\"\r
+
+    \    },\r
+
+    \    \"email\": \"{{generatedEmail}}\",\r
+
+    \    \"phone\": \"545459876543210\"\r
+
+    }\r\n"
+scripts:
+  - type: beforeRequest
+    code: "\r
+
+      const uniqueEmail = `testuser_${Date.now()}_${Math.floor(Math.random() *
+      1000000)}@example.com`;\r
+
+      \r
+
+      pm.environment.set(\"generatedEmail\", uniqueEmail);\r
+
+      \r
+
+      console.log(\"Generated Unique Email:\", uniqueEmail);\r
+
+      \r
+
+      const checkin = new Date();\r
+
+      checkin.setUTCDate(\r
+
+      \    checkin.getUTCDate() + Math.floor(Math.random() * 24) + 7\r
+
+      );\r
+
+      \r
+
+      const checkout = new Date(checkin);\r
+
+      checkout.setUTCDate(\r
+
+      \    checkout.getUTCDate() + Math.floor(Math.random() * 3) + 2\r
+
+      );\r
+
+      \r
+
+      const formatDate = date => date.toISOString().split(\"T\")[0];\r
+
+      \r
+
+      pm.environment.set(\"generatedEmail\", uniqueEmail);\r
+
+      pm.environment.set(\"checkinDate\", formatDate(checkin));\r
+
+      pm.environment.set(\"checkoutDate\", formatDate(checkout));\r
+
+      \r
+
+      console.log(\"Generated Email:\", uniqueEmail);\r
+
+      console.log(\"Check-in:\", formatDate(checkin));\r
+
+      console.log(\"Check-out:\", formatDate(checkout));\r\n"
+    language: text/javascript
+  - type: afterResponse
+    code: "\r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      console.log(\"Complete Booking Response:\", response);\r
+
+      \r
+
+      const bookingId = response.bookingid || response.id;\r
+
+      const email = pm.environment.get(\"generatedEmail\");\r
+
+      \r
+
+      pm.test(\"Booking created successfully\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Booking ID is generated\", function () {\r
+
+      \    pm.expect(bookingId).to.exist;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Booking email was generated\", function () {\r
+
+      \    pm.expect(email).to.exist;\r
+
+      });\r
+
+      \r
+
+      if (bookingId !== undefined && bookingId !== null) {\r
+
+      \    pm.environment.set(\"bookingId\", String(bookingId));\r
+
+      \    pm.environment.set(\"bookingEmail\", email);\r
+
+      }\r
+
+      \r
+
+      console.log(\"========== BOOKING DETAILS ==========\");\r
+
+      console.log(\"Booking ID:\", bookingId);\r
+
+      console.log(\"Booking Email (Submitted):\", email);\r
+
+      console.log(\"======================================\");\r\n"
+    language: text/javascript
+order: 2000

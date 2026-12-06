@@ -1,0 +1,62 @@
+$kind: http-request
+name: TC-API-006 - UI/API Booking Comparison - Create Booking
+url: "{{base_url}}{{booking_endpoint}}"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"roomid\": 1,\r
+
+    \    \"firstname\": \"TestUser\",\r
+
+    \    \"lastname\": \"QAExample\",\r
+
+    \    \"depositpaid\": false,\r
+
+    \    \"bookingdates\": {\r
+
+    \        \"checkin\": \"2026-12-10\",\r
+
+    \        \"checkout\": \"2026-12-12\"\r
+
+    \    },\r
+
+    \    \"email\": \"testuser@example.com\",\r
+
+    \    \"phone\": \"545459876543210\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is successful or conflict\", function () {\r
+
+      \    pm.expect(pm.response.code).to.be.oneOf([200, 201, 409]);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 3000 ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(3000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response has Content-Type header\", function () {\r
+
+      \    pm.expect(pm.response.headers.has(\"Content-Type\")).to.be.true;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is not empty\", function () {\r
+
+      \    pm.expect(pm.response.text()).to.not.be.empty;\r
+
+      });"
+    language: text/javascript
+order: 1000

@@ -1,0 +1,166 @@
+# Part 7 – Test Strategy and Improvements
+
+## 1. Testing Strategy
+
+The Restful Booker application contains a public guest website, booking functionality, authentication, admin operations and APIs. I would use a combination of unit, API, UI end-to-end and manual exploratory testing to achieve good coverage while keeping execution time and maintenance manageable.
+
+### 1.1 Test Pyramid
+
+| Testing layer | Suggested distribution | Testing approach |
+|---|---:|---|
+| Unit Testing | 60% | Validate individual functions, components, date calculations, input validation and business rules. |
+| API Testing | 25% | Validate booking APIs, authentication, room availability, messages, CRUD operations and negative scenarios. |
+| UI End-to-End Testing | 10% | Validate important user journeys such as room selection, booking submission, login and admin operations. |
+| Manual Exploratory Testing | 5% | Explore unexpected behaviours, usability, accessibility, edge cases and integration issues. |
+
+### Test Pyramid
+
+```text
+          /\
+         /  \
+        / UI \          10%
+       /------\
+      /  API   \        25%
+     /----------\
+    /   UNIT     \      60%
+   /--------------\
+   
+ Manual exploratory testing: 5% (complementary activity)
+```
+
+**Reasons for this distribution:**
+
+- Unit tests are fast and help identify defects early.
+- API tests validate business rules without depending on the user interface.
+- UI automation covers critical end-to-end user journeys.
+- Manual exploratory testing helps identify unexpected behaviours that scripted tests may miss.
+
+The percentages are an initial planning target, not a fixed rule. Exploratory testing complements all three automated layers.
+
+## 2. Smoke Test Suite
+
+The smoke suite verifies whether the most important application functions are working after a new deployment.
+
+| ID | Smoke test |
+|---|---|
+| SM-001 | Verify the public website loads successfully. |
+| SM-002 | Verify Rooms section displays room information and prices. |
+| SM-003 | Verify room availability search loads results. |
+| SM-004 | Verify booking form accepts valid input. |
+| SM-005 | Verify a valid booking can be created and confirmation is displayed. |
+| SM-006 | Verify admin login works with valid credentials. |
+| SM-007 | Verify authentication and booking health endpoints are available. |
+| SM-008 | Verify admin booking changes are reflected on the public website. |
+
+**Execution:** Run after every deployment. Any critical smoke failure should block further release validation until investigated.
+
+## 3. Regression Test Suite
+
+The regression suite verifies that existing functionality continues to work after code changes.
+
+It would include:
+
+**Public Website**
+- Header and footer navigation.
+- Room information and pricing.
+- Room availability filtering.
+- Booking date validation.
+- Contact form validation.
+- Responsive layout.
+
+**Booking Functionality**
+- Successful booking creation.
+- Invalid and reversed date ranges.
+- Missing required fields.
+- Room availability and booking conflicts.
+- Booking cancellation and updates.
+
+**Authentication and Admin**
+- Valid and invalid login.
+- Missing credentials.
+- Protected endpoint access.
+- Booking creation, update and deletion.
+- Logout and session handling.
+
+**API**
+- HTTP methods and status codes.
+- Request and response schema validation.
+- Authentication and authorization.
+- Negative and boundary testing.
+- UI and API data consistency.
+
+**Execution:** Run the relevant regression suite for every significant change and the complete suite before release.
+
+## 4. Release Checklist
+
+Before releasing a new version, I would verify:
+
+- [ ] All critical smoke tests pass.
+- [ ] Critical and high-priority defects are resolved or formally accepted.
+- [ ] Booking creation, update and cancellation work correctly.
+- [ ] Check-in and check-out validation works.
+- [ ] Authentication and authorization are verified.
+- [ ] API responses and status codes match expected behaviour.
+- [ ] Admin changes are reflected on the public website.
+- [ ] UI is checked across supported browsers and screen sizes.
+- [ ] Basic accessibility checks are completed.
+- [ ] No sensitive test credentials or tokens are included in the release.
+- [ ] Regression results and known issues are documented.
+- [ ] Test execution evidence is available.
+
+## 5. Test Data Management and Flaky Test Handling
+
+### 5.1 Test Data Management
+
+The application may reset its data, and multiple testers may use the same environment. I would use the following practices:
+
+- Maintain separate test data for positive, negative and boundary scenarios.
+- Use unique names, email addresses and test identifiers to avoid conflicts.
+- Create test bookings through API setup requests wherever possible.
+- Store reusable data in Postman environment variables.
+- Avoid hardcoding credentials or authentication tokens in scripts.
+- Use cleanup requests to cancel or delete test data after execution.
+- Verify the environment state before running tests.
+- Maintain a documented set of reusable test accounts and room IDs.
+
+### 5.2 Handling Flaky Tests
+
+Flaky tests are tests that pass and fail inconsistently without a corresponding application change.
+
+To reduce them:
+
+- Use explicit waits instead of fixed sleep statements.
+- Wait for API responses and UI elements before interacting.
+- Avoid depending on shared or changing test data.
+- Generate unique test data for each execution.
+- Use stable locators such as IDs and reliable data attributes.
+- Capture screenshots, logs and API responses when failures occur.
+- Retry only known transient failures, not genuine functional defects.
+- Track flaky tests separately and fix their root causes.
+- Run critical tests in a controlled environment when possible.
+
+## 6. Three Quality Measures to Track First
+
+| Quality measure | What to measure | Why it matters |
+|---|---|---|
+| Test Pass Rate | Passed tests / Total executed tests × 100 | Shows overall build stability and identifies regressions. |
+| Defect Leakage | Defects discovered after release compared with defects found during testing | Helps evaluate the effectiveness of testing before release. |
+| Booking Success Rate | Successful booking attempts / Total valid booking attempts × 100 | Measures the reliability of the application's most important business flow. |
+
+I would initially prioritize booking success rate because booking is a core user journey. Test pass rate provides a quick view of build quality, while defect leakage helps evaluate release quality over time.
+
+## 7. Five Prioritized Product and Testing Improvements
+
+| Priority | Problem | Proposed improvement | Effort | Expected value |
+|---|---|---|---|---|
+| P1 | Booking submission displays a generic error when creation fails. | Improve booking error handling, server-side validation and user-friendly feedback. | Medium | High |
+| P1 | Reversed booking date ranges are accepted by the availability search. | Validate check-out dates against check-in dates in both UI and API. | Low | High |
+| P2 | Phone and contact name fields accept invalid input. | Add field-level validation, length limits and clear error messages. | Low | High |
+| P2 | Shared and resettable test data can cause inconsistent results. | Introduce automated test data setup, unique test records and cleanup. | Medium | High |
+| P3 | Repeated UI automation failures can occur due to timing and unstable elements. | Improve selectors, explicit waits, logging and failure evidence collection. | Medium | Medium |
+
+### Conclusion
+
+My strategy focuses on detecting defects early through unit tests, validating business rules through API testing and protecting important user journeys with UI automation. Manual exploratory testing will complement automation by identifying usability, accessibility and unexpected integration issues.
+
+A controlled test data strategy, reliable automation and measurable quality indicators will help improve release confidence and reduce production defects.

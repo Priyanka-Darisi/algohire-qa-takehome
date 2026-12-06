@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{base_url}}{{login_endpoint}}"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"\",\r
+
+    \    \"password\": \"password\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 401 Unauthorized", function () {
+          pm.response.to.have.status(401);
+      });
+
+      pm.test("Error message is Invalid credentials", function () {
+          const response = pm.response.json();
+          pm.expect(response.error).to.eql("Invalid credentials");
+      });
+
+      pm.test("Response time is below 3000 ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(3000);
+      });
+
+      pm.test("Response has Content-Type header", function () {
+          pm.expect(pm.response.headers.has("Content-Type")).to.be.true;
+      });
+
+      pm.test("Response body is valid JSON", function () {
+          pm.response.to.be.json;
+      });
+    language: text/javascript
+order: 5000

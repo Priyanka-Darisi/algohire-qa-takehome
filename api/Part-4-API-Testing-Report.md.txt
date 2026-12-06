@@ -1,0 +1,22 @@
+## 4. API Test Results
+
+### TC-API-001 – Auth Health Check
+- **Method:** GET
+- **Endpoint:** `/api/auth/actuator/health`
+- **Expected:** Authentication service should be healthy.
+- **Actual:** HTTP 200 OK.
+- **Response:** `{"groups":["liveness","readiness"],"status":"UP"}`
+- **Response time:** 567 ms.
+- **Result:** PASS.
+
+### TC-API-002 – Login with Invalid Password
+- **Method:** POST
+- **Endpoint:** `/ui-api/auth/login`
+- **Test data:** Username: `admin`; Password: `wrongpassword123`.
+- **Expected:** API should reject invalid credentials.
+- **Actual:** HTTP 401 Unauthorized.
+- **Response:** `{"error":"Invalid credentials"}`
+- **Response time:** 794 ms.
+- **Result:** PASS.
+
+**Observation:** The API correctly rejected the incorrect password and returned an authentication error.

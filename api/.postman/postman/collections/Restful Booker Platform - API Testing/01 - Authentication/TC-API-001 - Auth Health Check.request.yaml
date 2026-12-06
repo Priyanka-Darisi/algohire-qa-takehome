@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{base_url}}/api/auth/actuator/health"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Service status is UP", function () {
+          const response = pm.response.json();
+          pm.expect(response.status).to.eql("UP");
+      });
+
+      pm.test("Response time is below 3000 ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(3000);
+      });
+
+      pm.test("Response has Content-Type header", function () {
+          pm.expect(pm.response.headers.has("Content-Type")).to.be.true;
+      });
+    language: text/javascript
+order: 1000

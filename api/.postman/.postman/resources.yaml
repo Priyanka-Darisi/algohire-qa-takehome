@@ -1,0 +1,18 @@
+# Use this workspace to collaborate
+workspace:
+  id: b27a74ac-0a01-4d4b-8f55-3684da8ee37b
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Restful Booker Platform - API Testing: 56678376-ffc90b55-ebb6-4b98-a631-4fb83edf84d5
+  environments:
+    ../postman/environments/Restful Booker Platform.environment.yaml: 56678376-e2966849-a253-4989-82c4-b43685e60361
+  globals:
+    ../postman/globals/workspace.globals.yaml: fa54bae6-36a4-4a3b-8ffb-80f6eb3dc0f5
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
