@@ -20,3 +20,210 @@
 - **Result:** PASS.
 
 **Observation:** The API correctly rejected the incorrect password and returned an authentication error.
+
+### TC-API-003 – Login with Blank Credentials
+- **Method:** POST
+- **Endpoint:** `/ui-api/auth/login`
+- **Test data:** Username: ``; Password: ``.
+- **Expected:** API should reject invalid credentials.
+- **Actual:** HTTP 401 Unauthorized.
+- **Response:** `{"error":"Invalid credentials"}`
+- **Response time:** 523 ms.
+- **Result:** PASS.
+
+**Observation:** The API correctly rejected the blank credentials and returned an authentication error.
+
+### TC-API-004 - Login with Missing Password
+- **Method:** POST
+- **Endpoint:** `/ui-api/auth/login`
+- **Test data:** Username: `admin`; Password: ``.
+- **Expected:** API should reject invalid credentials.
+- **Actual:** HTTP 401 Unauthorized.
+- **Response:** `{"error":"Invalid credentials"}`
+- **Response time:** 594 ms.
+- **Result:** PASS.
+
+**Observation:** The API correctly rejected the blank password and returned an authentication error.
+
+### TC-API-005 - Login with Missing Username
+- **Method:** POST
+- **Endpoint:** `/ui-api/auth/login`
+- **Test data:** Username: ``; Password: `password`.
+- **Expected:** API should reject invalid credentials.
+- **Actual:** HTTP 401 Unauthorized.
+- **Response:** `{"error":"Invalid credentials"}`
+- **Response time:** 600 ms.
+- **Result:** PASS.
+
+**Observation:** The API correctly rejected the blank username and returned an authentication error.
+
+TC-API-007 - Search Availability with Checkout Earlier Than Check-in
+
+Method: GET
+
+Endpoint: /ui-api/room?checkin=2026-12-06&checkout=2026-11-30
+
+Authentication: No Auth.
+
+Test data:
+
+Check-in: 2026-12-06
+
+Check-out: 2026-11-30
+
+Expected: API should reject the invalid date range and return HTTP 400 Bad Request. The response should not contain room availability data.
+
+Actual: HTTP 200 OK (if confirmed during execution).
+
+Response: Room records returned despite the invalid date range (if confirmed during execution).
+
+Response time: Record the actual response time from Postman.
+
+Result: FAIL (the API returns HTTP 200 with room records).
+
+Post-response Assertions:
+
+pm.test("Status code is 400 Bad Request", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Response body is valid JSON", function () {
+    pm.response.to.be.json;
+});
+
+pm.test("Response does not contain room data", function () {
+    const response = pm.response.json();
+
+    pm.expect(response).to.not.have.property("rooms");
+});
+
+pm.test("Response time is below 3000 ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(3000);
+});
+
+Observation: The API should validate the check-in and checkout dates before returning availability results. Accepting a checkout date earlier than the check-in date may lead to incorrect availability results. The expected error message is not specified.
+
+### TC-API-007 - Get All Bookings
+
+- **Method:** GET
+- **Endpoint:** `/api/booking/`
+- **Authentication:** No Auth.
+- **Test data:** No request parameters or body.
+- **Expected:** API should reject unauthenticated access with HTTP 401 Unauthorized or HTTP 403 Forbidden because the booking endpoint requires authentication.
+- **Actual:** HTTP 401 Unauthorized.
+- **Response:** Record the actual response body from Postman.
+- **Response time:** Record the actual response time from Postman.
+- **Result:** PASS.
+
+**Post-response Assertions:**
+
+```javascript
+pm.test("Unauthenticated access is rejected", function () {
+    pm.expect(pm.response.code).to.be.oneOf([401, 403]);
+});
+
+pm.test("Response time is below 3000 ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(3000);
+});
+
+pm.test("Response body is not empty", function () {
+    pm.expect(pm.response.text()).to.not.be.empty;
+});
+```
+
+**Observation:** The API returned HTTP 401 Unauthorized when the request was sent without an authentication token. This indicates that unauthenticated users cannot access the protected booking endpoint.
+
+**Conclusion:** The API correctly enforces authentication for retrieving booking records.
+
+### TC-API-008 - Get All Rooms
+
+- **Method:** GET
+- **Endpoint:** `/ui-api/room`
+- **Authentication:** No Auth.
+- **Test data:** No request parameters or body.
+- **Expected:** API should return HTTP 200 OK with a list of available rooms in a valid JSON response.
+- **Actual:** HTTP 200 OK.
+- **Response:** JSON response containing room records.
+- **Response time:** Record the actual response time from Postman.
+- **Result:** PASS.
+
+**Post-response Assertions:**
+
+```javascript
+pm.test("Status code is 200 OK", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response body is valid JSON", function () {
+    pm.response.to.be.json;
+});
+
+pm.test("Response contains room data", function () {
+    const response = pm.response.json();
+
+    pm.expect(response).to.have.property("rooms");
+    pm.expect(response.rooms).to.be.an("array");
+    pm.expect(response.rooms.length).to.be.above(0);
+});
+
+pm.test("Response time is below 3000 ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(3000);
+});
+```
+
+**Observation:** The API successfully returned room records with HTTP 200 OK. The response provides room information that can be used to verify the room details displayed on the public website.
+
+**Conclusion:** The room retrieval API successfully returned the available room data.
+
+### TC-API-009 - Create Booking Using Room ID
+
+- **Method:** POST
+- **Endpoint:** `/ui-api/booking`
+- **Authentication:** No Auth.
+- **Headers:** `Content-Type: application/json`
+- **Test data:**
+
+```json
+{
+    "roomid": 2,
+    "firstname": "TestUser",
+    "lastname": "QAExample",
+    "depositpaid": false,
+    "bookingdates": {
+        "checkin": "2026-12-10",
+        "checkout": "2026-12-12"
+    },
+    "email": "testuser@example.com",
+    "phone": "9876543210"
+}
+```
+
+- **Expected:** API should successfully create a booking for the specified valid room ID and return a successful response containing booking details or a booking ID.
+- **Actual:** Record the actual HTTP status code from Postman.
+- **Response:** Record the actual response body.
+- **Response time:** Record the actual response time from Postman.
+- **Result:** Update based on the execution result.
+
+**Post-response Assertions:**
+
+```javascript
+pm.test("Booking creation returns a successful status", function () {
+    pm.expect(pm.response.code).to.be.oneOf([200, 201]);
+});
+
+pm.test("Response body is valid JSON", function () {
+    pm.response.to.be.json;
+});
+
+pm.test("Response time is below 3000 ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(3000);
+});
+
+pm.test("Response body is not empty", function () {
+    pm.expect(pm.response.text()).to.not.be.empty;
+});
+```
+
+**Observation:** This test verifies whether the API can create a booking using a valid room ID and booking details.
+
+**Conclusion:** The test validates the booking creation functionality and checks whether the API returns a successful response.

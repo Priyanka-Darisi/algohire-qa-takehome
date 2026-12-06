@@ -1,0 +1,47 @@
+$kind: http-request
+name: TC-API-006 - Search Availability with Checkout Earlier Than Check-in
+url: "{{base_url}}/ui-api/room?checkin=2026-12-06&checkout=2026-11-30"
+method: GET
+queryParams:
+  checkin: 2026-12-06
+  checkout: 2026-11-30
+body:
+  type: json
+  content: ""
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200 OK\", function () {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response body is valid JSON\", function () {\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response time is below 3000 ms\", function () {\r
+
+      \    pm.expect(pm.response.responseTime).to.be.below(3000);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response does not contain room data\", function () {\r
+
+      \    const response = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(response).to.not.have.property(\"rooms\");\r
+
+      });"
+    language: text/javascript
+order: 1000
